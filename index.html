@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charlotte Baudin</title>
+  <title>Charlotte Baudin · Founder & CEO, PLYRE</title>
+  <meta name="description" content="Charlotte Baudin, founder of PLYRE and Economics student at McGill University." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.charlottebaudin.com/" />
+  <meta property="og:title" content="Charlotte Baudin · Founder & CEO, PLYRE" />
+  <meta property="og:description" content="Charlotte Baudin, founder of PLYRE and Economics student at McGill University." />
+  <meta property="og:image" content="https://www.charlottebaudin.com/IMG_0465.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Charlotte Baudin · Founder & CEO, PLYRE" />
+  <meta name="twitter:description" content="Charlotte Baudin, founder of PLYRE and Economics student at McGill University." />
+  <meta name="twitter:image" content="https://www.charlottebaudin.com/IMG_0465.jpeg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,7 +64,7 @@
     }
 
     /* ── Global transitions ── */
-    body, nav, .blob, .project-card, .edu-card, .add-card,
+    body, nav, .blob, .hl-card, .exp-card, .btn, .edu-card, .add-card,
     .contact-card, .stair-pill, footer, .pill-tooltip {
       transition: background 0.4s ease, color 0.4s ease,
                   border-color 0.4s ease, box-shadow 0.4s ease;
@@ -208,16 +218,77 @@
     .hero-text { flex: 1; }
     .hero-title {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(3.8rem, 10vw, 8rem);
+      font-size: clamp(3rem, 7.5vw, 5.6rem);
       font-weight: 800; color: var(--accent);
       line-height: 0.95; margin-bottom: 1.25rem; position: relative;
     }
     #sparkle-name { display: inline-block; position: relative; }
 
     .hero-meta {
-      color: var(--muted); font-size: 1.05rem;
-      font-weight: 500; text-align: center;
+      color: var(--text); font-size: 1.05rem;
+      font-weight: 500; line-height: 1.5; margin-bottom: 0.5rem;
     }
+    .hero-tag { color: var(--muted); font-size: 1rem; line-height: 1.5; margin-bottom: 1.75rem; }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.3rem; border-radius: 99px;
+      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      background: var(--card-bg); border: 1px solid var(--accent-border);
+      color: var(--text-strong);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-2px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--pill-text); }
+    .btn.primary:hover { filter: brightness(1.06); }
+
+    /* ── Highlights strip ── */
+    #highlights { padding-top: 0; }
+    .hl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .hl-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 1.4rem 1.5rem;
+      display: flex; flex-direction: column; gap: 0.4rem;
+      text-decoration: none; color: inherit;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .hl-card:hover { background: var(--card-hover); border-color: var(--accent-border); transform: translateY(-4px); }
+    .hl-card.featured { background: var(--accent-soft); border-color: var(--accent-border); }
+    .hl-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text-strong); line-height: 1.25;
+    }
+    .hl-line { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .hl-link { margin-top: auto; padding-top: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+
+    /* ── Intro ── */
+    #intro { padding: 1rem 2rem 2.5rem; }
+    .about-body { font-size: 1.15rem; line-height: 1.85; color: var(--text); max-width: 680px; }
+
+    /* ── Experience cards ── */
+    .exp-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .exp-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 1.75rem 2rem;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .exp-card:hover { background: var(--card-hover); border-color: var(--accent-border); transform: translateY(-3px); }
+    .exp-card.featured { border-color: var(--accent-border); }
+    .exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; margin-bottom: 0.9rem; }
+    .exp-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--text-strong); line-height: 1.25;
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .exp-org { font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-top: 0.25rem; }
+    .exp-date {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.95rem; font-weight: 700; color: var(--muted); white-space: nowrap; flex-shrink: 0;
+    }
+    .exp-card .ach-list { gap: 0.5rem; }
+    .exp-card .chips { margin-top: 1rem; }
+    .exp-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .exp-link:hover { text-decoration: underline; }
 
     /* Hero photo blob */
     .hero-photo-wrap {
@@ -244,14 +315,6 @@
     /* Sparkles */
     .sparkle-svg { position: absolute; pointer-events: none; z-index: 20; }
 
-    /* ── About ── */
-    #about { background: transparent; }
-    .about-body {
-      font-size: 1.15rem; line-height: 1.85;
-      color: var(--text); max-width: 680px;
-    }
-    .about-body strong { color: var(--accent); font-weight: 600; }
-
     /* ── Staircase ── */
     #experience { padding-bottom: 4rem; }
     .staircase { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -263,7 +326,7 @@
       background: var(--accent); color: var(--pill-text);
       border-radius: 99px; padding: 1.1rem 1.75rem 1.1rem 2rem;
       transition: filter 0.2s ease, transform 0.2s ease, background 0.4s ease;
-      cursor: default;
+      cursor: pointer;
     }
     .stair-pill:hover { filter: brightness(1.06); transform: scaleY(1.03); }
 
@@ -291,70 +354,13 @@
       border: 1px solid var(--card-border);
       border-radius: 12px; padding: 0.8rem 1.1rem;
       font-size: 0.83rem; color: var(--text);
-      width: 260px; line-height: 1.5;
+      width: 260px; max-width: calc(100vw - 3rem); line-height: 1.5;
       z-index: 10; backdrop-filter: blur(12px); pointer-events: none;
     }
-    .stair-item:hover .pill-tooltip { display: block; }
-
-    /* ── Projects ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      align-items: stretch;
-    }
-    .project-card {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 1.25rem 1.5rem;
-      display: flex; flex-direction: column;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-    .project-card:hover { background: var(--card-hover); border-color: var(--accent-border); transform: translateY(-4px); }
-    .project-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.6rem; }
-    .project-title {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 1.3rem; font-weight: 700;
-      color: var(--text-strong); margin-bottom: 0.3rem;
-    }
-    .project-date { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 0.75rem; }
-    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
-
-    /* ── Designer card ── */
-    .designer-card { background: var(--accent-soft) !important; border-color: var(--accent-border) !important; }
-    .designer-inner {
-      display: flex;
-      gap: 3rem;
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-    .designer-left { flex: 1; min-width: 220px; }
-    .designer-services {
-      flex: 2; min-width: 280px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-    .design-service {
-      display: flex;
-      gap: 0.75rem;
-      align-items: flex-start;
-      padding: 0.5rem 0.75rem;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .design-service:hover { background: var(--card-hover); border-color: var(--accent-border); }
-    .design-service-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.05rem; }
-    .design-service-title {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 0.95rem; font-weight: 700;
-      color: var(--text-strong); margin-bottom: 0.15rem;
-    }
-    .design-service-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .stair-item:hover .pill-tooltip, .stair-item.open .pill-tooltip { display: block; }
 
     /* ── Education ── */
-    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     .edu-card {
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 20px; padding: 1.75rem 2rem;
@@ -372,7 +378,7 @@
     .edu-date { font-size: 0.8rem; color: var(--muted); }
 
     /* ── Additional ── */
-    .additional-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .additional-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
     .add-card {
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 20px; padding: 1.5rem;
@@ -422,17 +428,6 @@
     .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-    /* ── Edu + Skills side by side ── */
-    .edu-skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 3.5rem;
-      align-items: stretch;
-    }
-    @media (max-width: 700px) {
-      .edu-skills-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    }
-
     /* ── Photo strip ── */
     .photo-strip-outer {
       position: relative; z-index: 1;
@@ -474,8 +469,11 @@
       nav { display: none; }
       .hero-inner { flex-direction: column-reverse; text-align: center; gap: 2rem; }
       .hero-photo-wrap { width: 240px; height: 270px; }
+      .hero-actions { justify-content: center; }
       .stair-item { margin-left: 0 !important; }
-      .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+      .hl-grid, .edu-grid, .additional-grid { grid-template-columns: 1fr; }
+      .exp-head { flex-direction: column; gap: 0.3rem; }
+      .exp-card { padding: 1.4rem 1.4rem; }
       #theme-toggle { display: none; }
     }
   </style>
@@ -491,12 +489,11 @@
 
   <!-- Nav -->
   <nav>
-    <a href="#hero" class="active" data-nav="home">Home</a>
-    <a href="#about" data-nav="about">About</a>
-    <a href="#experience" data-nav="experience">Experience</a>
-    <a href="#projects" data-nav="projects">Projects</a>
-    <a href="#education" data-nav="education">Education</a>
-    <a href="#contact" data-nav="contact">Contact</a>
+    <a href="#hero" class="active" data-nav="home" data-i18n="navHome">Home</a>
+    <a href="#experience" data-nav="experience" data-i18n="navExp">Experience</a>
+    <a href="#education" data-nav="education" data-i18n="navEdu">Education</a>
+    <a href="#sport" data-nav="sport" data-i18n="navSport">Sport & Leadership</a>
+    <a href="#contact" data-nav="contact" data-i18n="navContact">Contact</a>
     <button id="lang-toggle">FR</button>
   </nav>
 
@@ -510,33 +507,52 @@
   <section id="hero">
     <div class="hero-inner">
       <div class="hero-text">
-        <h1 class="hero-title">
-          <span id="hero-intro">HI. I'm</span><br>
-          <span id="sparkle-name">Charlotte.</span>
-        </h1>
-        <p class="hero-meta">Economics & Computer Science · McGill University · Montreal</p>
+        <h1 class="hero-title"><span id="sparkle-name">Charlotte<br>Baudin</span></h1>
+        <p class="hero-meta" data-i18n="heroMeta">Founder & CEO of PLYRE · Economics, McGill University · Varsity Rower</p>
+        <p class="hero-tag" data-i18n="heroTag">Building the sports network for campuses and gyms.</p>
+        <div class="hero-actions">
+          <a href="/cv.pdf" class="btn primary" target="_blank" rel="noopener noreferrer" data-i18n="btnCV">Download CV</a>
+          <a href="https://www.linkedin.com/in/charlotte-baudin-5165a5383/" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:charlotte@plyreapp.com" class="btn" data-i18n="btnEmail">Email</a>
+        </div>
       </div>
       <div class="hero-photo-wrap">
-        <img src="IMG_0465.jpeg" alt="Charlotte" class="hero-photo" />
+        <img src="IMG_0465.jpeg" alt="Charlotte Baudin" class="hero-photo" />
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about">
+  <!-- Highlights strip -->
+  <section id="highlights">
     <div class="container">
-      <h2 class="section-heading fade-in">Driven by results,<br>built on experience.</h2>
-      <p class="about-body fade-in">
-        Very active, energetic, social, and enthusiastic person. Results-driven leader with a demonstrated ability to build and lead teams in successfully developing projects from concept to completion. Currently <strong>Founder & CEO of PLYRE</strong> — a sports network turning campuses, gyms, and neighborhoods into active communities.
-      </p>
+      <div class="hl-grid">
+        <a href="https://getplyre.com" target="_blank" rel="noopener noreferrer" class="hl-card featured fade-in">
+          <div class="hl-title" data-i18n="hl1t">Founder & CEO, PLYRE</div>
+          <div class="hl-line" data-i18n="hl1l">Won a $5,000 prize at the BizWorld Innovation Sprint & YES! Global Demo Day, Silicon Valley, May 2026</div>
+          <div class="hl-link">getplyre.com ↗</div>
+        </a>
+        <div class="hl-card fade-in">
+          <div class="hl-title" data-i18n="hl2t">Generalist Expert, Mercor</div>
+          <div class="hl-line" data-i18n="hl2l">Evaluating frontier AI models, Sep 2026 to present</div>
+        </div>
+        <div class="hl-card fade-in">
+          <div class="hl-title" data-i18n="hl3t">McGill Varsity Rowing</div>
+          <div class="hl-line" data-i18n="hl3l">Student-athlete, 2026 to present</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Photo strip -->
+  <!-- Intro -->
+  <section id="intro">
+    <div class="container">
+      <p class="about-body fade-in" data-i18n="aboutBody">French-born and based in Montreal. After 10 years of competitive rowing, I started PLYRE to make it easier for students to find people to play sports with. I study Economics at McGill and work in French and English.</p>
+    </div>
+  </section>
+
+  <!-- Photo strip (one gallery; images repeated once so the loop is seamless) -->
   <div class="photo-strip-outer">
     <div class="photo-strip">
-      <img class="strip-photo" src="IMG_0081.jpeg" alt="" />
-      <img class="strip-photo" src="IMG_0331.JPG" alt="" />
       <img class="strip-photo" src="IMG_2381.jpeg" alt="" />
       <img class="strip-photo" src="52BAFF96-E3A7-4D4F-A0D2-FF81E74576A4.JPG" alt="" />
       <img class="strip-photo" src="IMG_5363.JPG" alt="" />
@@ -545,8 +561,6 @@
       <img class="strip-photo" src="IMG_7891.jpeg" alt="" />
       <img class="strip-photo" src="b674ac43-b8ac-4a2b-b540-d8cea528b814.jpg" alt="" />
       <!-- duplicate for seamless loop -->
-      <img class="strip-photo" src="IMG_0081.jpeg" alt="" />
-      <img class="strip-photo" src="IMG_0331.JPG" alt="" />
       <img class="strip-photo" src="IMG_2381.jpeg" alt="" />
       <img class="strip-photo" src="52BAFF96-E3A7-4D4F-A0D2-FF81E74576A4.JPG" alt="" />
       <img class="strip-photo" src="IMG_5363.JPG" alt="" />
@@ -557,235 +571,194 @@
     </div>
   </div>
 
-  <!-- Experience — staircase -->
+  <!-- Experience -->
   <section id="experience">
     <div class="container">
-      <h2 class="section-heading fade-in">Work &<br>leadership.</h2>
+      <h2 class="section-heading fade-in" data-i18n="expH">Experience.</h2>
+      <div class="exp-list">
 
+        <div class="exp-card featured fade-in">
+          <div class="exp-head">
+            <div>
+              <div class="exp-title"><img src="Plyrelogo.png" alt="" style="height: 1.3em; width: auto; mix-blend-mode: multiply;" /><span data-i18n="e1t">Founder & CEO, PLYRE</span></div>
+              <div class="exp-org"><span data-i18n="e1o">Montreal</span> · <a href="https://getplyre.com" target="_blank" rel="noopener noreferrer" class="exp-link">getplyre.com</a></div>
+            </div>
+            <div class="exp-date" data-i18n="e1d">2025 to present</div>
+          </div>
+          <ul class="ach-list">
+            <li data-i18n="e1b1">Founded as Spark in 2025; pivoted to a B2B2C model and rebranded to PLYRE in 2026.</li>
+            <li data-i18n="e1b2">Free sports network for 18 to 30 year olds to find pickup games and sports partners; gyms and campuses pay tiered subscriptions.</li>
+            <li data-i18n="e1b4">Won a $5,000 prize at the BizWorld Innovation Sprint & YES! Global Demo Day (Santa Clara, CA, May 2026), pitching PLYRE.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip" data-i18n="e1c1">Hyper-local</span>
+            <span class="chip">B2B2C</span>
+            <span class="chip" data-i18n="e1c3">App</span>
+            <span class="chip" data-i18n="e1c4">Community</span>
+            <span class="chip" data-i18n="e1c5">AI</span>
+          </div>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-head">
+            <div>
+              <div class="exp-title" data-i18n="e2t">Generalist Expert, Mercor</div>
+              <div class="exp-org" data-i18n="e2o">Remote</div>
+            </div>
+            <div class="exp-date" data-i18n="e2d">Sep 2026 to present</div>
+          </div>
+          <ul class="ach-list">
+            <li data-i18n="e2b1">Evaluating and improving frontier AI models across economics, business, and general-knowledge tasks.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-head">
+            <div>
+              <div class="exp-title" data-i18n="e3t">Business Development (commission-based), Marketing Agencies</div>
+              <div class="exp-org" data-i18n="e3o">Remote</div>
+            </div>
+            <div class="exp-date" data-i18n="e3d">2026 to present</div>
+          </div>
+          <ul class="ach-list">
+            <li data-i18n="e3b1">Source and qualify new clients for European marketing agencies.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-head">
+            <div>
+              <div class="exp-title" data-i18n="e4t">Freelance Web Designer</div>
+              <div class="exp-org" data-i18n="e4o">Websites, branding & marketing</div>
+            </div>
+            <div class="exp-date" data-i18n="e4d">2024 to April 2026</div>
+          </div>
+          <ul class="ach-list">
+            <li data-i18n="e4b1">Custom websites, visual identities, logos, and marketing materials.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-heading sm fade-in" data-i18n="eduH">Education.</h2>
+      <div class="edu-grid">
+
+        <div class="edu-card fade-in">
+          <div class="edu-emoji">🎓</div>
+          <div>
+            <div class="edu-degree" data-i18n="deg1">Bachelor of Arts, Economics</div>
+            <div class="edu-school" data-i18n="sch1">McGill University</div>
+            <div class="edu-date" data-i18n="dat1">Sep 2025 to May 2028</div>
+            <div class="edu-date" style="margin-top:0.25rem;" data-i18n="min1">Minor in Computer Science</div>
+          </div>
+        </div>
+
+        <div class="edu-card fade-in">
+          <div class="edu-emoji">📜</div>
+          <div>
+            <div class="edu-degree" data-i18n="deg2">French Baccalauréat, with Mention</div>
+            <div class="edu-school" data-i18n="sch2">Institution Saint Dominique, Neuilly-sur-Seine</div>
+            <div class="edu-date" data-i18n="dat2">2018 to 2025</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sport & Leadership (staircase) -->
+  <section id="sport">
+    <div class="container">
+      <h2 class="section-heading fade-in" data-i18n="sportH" data-i18n-html>Sport &<br>leadership.</h2>
       <div class="staircase fade-in">
-
-        <div class="stair-item" style="margin-left: 42%;">
-          <div class="stair-pill" style="background: linear-gradient(90deg, #FF8FAB, #FF8A00);">
-            <div class="pill-left">
-              <span class="pill-title"><img src="Plyrelogo.png" alt="Plyre" style="height: 1.3em; width: auto; vertical-align: middle; margin-right: 0.4em; mix-blend-mode: multiply;" />Founder & CEO — Plyre</span>
-              <span class="pill-org">"Play together" · Montreal</span>
-            </div>
-            <span class="pill-date">2026~</span>
-          </div>
-          <div class="pill-tooltip">Building Plyre — an app that matches users with sports coaches and players based on skill level and location. Targeting 200,000+ students in Montreal, addressing Gen Z sports affordability and loneliness.</div>
-        </div>
-
-        <div class="stair-item" style="margin-left: 36%;">
-          <div class="stair-pill">
-            <div class="pill-left">
-              <span class="pill-title">Generalist Expert — Mercor</span>
-              <span class="pill-org">AI training & evaluation · Remote</span>
-            </div>
-            <span class="pill-date">Sep 26~</span>
-          </div>
-          <div class="pill-tooltip">Generalist Expert at Mercor, working with leading AI labs to evaluate, stress-test and improve frontier AI models — writing, reviewing and rating model outputs across economics, business and general-knowledge tasks.</div>
-        </div>
-
-        <div class="stair-item" style="margin-left: 30%;">
-          <div class="stair-pill">
-            <div class="pill-left">
-              <span class="pill-title">Web Design — Freelance</span>
-              <span class="pill-org">Websites, branding & marketing collateral</span>
-            </div>
-            <span class="pill-date">24~</span>
-          </div>
-          <div class="pill-tooltip">Design and build for brands that want to stand out — custom websites, visual identities, logos, and marketing collateral.</div>
-        </div>
 
         <div class="stair-item" style="margin-left: 24%;">
           <div class="stair-pill">
             <div class="pill-left">
-              <span class="pill-title">Tutor</span>
-              <span class="pill-org">Volunteer & private, 2–3h/week</span>
+              <span class="pill-title" data-i18n="s1t">McGill Varsity Rowing</span>
+              <span class="pill-org" data-i18n="s1o">Student-athlete · Montreal</span>
             </div>
-            <span class="pill-date">23–25</span>
+            <span class="pill-date" data-i18n="s1d">2026 to present</span>
           </div>
-          <div class="pill-tooltip">Volunteer tutoring for underprivileged middle schoolers and private tutoring, 2–3 hours per week.</div>
+          <div class="pill-tooltip" data-i18n="s1tip">Varsity rower on the McGill University team.</div>
         </div>
 
         <div class="stair-item" style="margin-left: 18%;">
           <div class="stair-pill">
             <div class="pill-left">
-              <span class="pill-title">UNICEF Youth Ambassador</span>
-              <span class="pill-org">Fundraising & awareness campaigns</span>
+              <span class="pill-title" data-i18n="s2t">Competitive Rowing, CNF Rowing Club</span>
+              <span class="pill-org" data-i18n="s2o">Neuilly-sur-Seine · Bronze, 2023 U17 French Nationals · Youth Committee Rep</span>
             </div>
-            <span class="pill-date">23–26</span>
+            <span class="pill-date" data-i18n="s2d">2021 to 2025</span>
           </div>
-          <div class="pill-tooltip">Organized fundraising and awareness activities for International Children's Rights Day; coordinated donation drives and volunteer recruitment.</div>
+          <div class="pill-tooltip" data-i18n="s2tip">Bronze, 2023 U17 French National Championship. Regional Gold 2022 and 2023. Youth Committee Representative 2021 to 2025: coaching beginners, on-water safety, Directing Committee.</div>
         </div>
 
         <div class="stair-item" style="margin-left: 12%;">
           <div class="stair-pill">
             <div class="pill-left">
-              <span class="pill-title">National Olympic & Sports Committee</span>
-              <span class="pill-org">Internship · Paris, France</span>
+              <span class="pill-title" data-i18n="s3t">Internship, French National Olympic & Sports Committee</span>
+              <span class="pill-org" data-i18n="s3o">Paris</span>
             </div>
-            <span class="pill-date">Dec 23</span>
+            <span class="pill-date" data-i18n="s3d">Dec 2023</span>
           </div>
-          <div class="pill-tooltip">One-week immersion internship at the National Olympic and Sports Committee headquarters in Paris.</div>
+          <div class="pill-tooltip" data-i18n="s3tip">One-week immersion internship at the French National Olympic and Sports Committee headquarters in Paris.</div>
         </div>
 
         <div class="stair-item" style="margin-left: 6%;">
           <div class="stair-pill">
             <div class="pill-left">
-              <span class="pill-title">CNF Rowing Club — Youth Committee Rep</span>
-              <span class="pill-org">Neuilly-sur-Seine · Coaching & safety</span>
+              <span class="pill-title" data-i18n="s4t">UNICEF Youth Ambassador</span>
+              <span class="pill-org" data-i18n="s4o">Fundraising & awareness campaigns</span>
             </div>
-            <span class="pill-date">21–25</span>
+            <span class="pill-date" data-i18n="s4d">2022 to 2025</span>
           </div>
-          <div class="pill-tooltip">Organized team-building activities, ensured on-water safety, and coached beginners. Youth representative in the Directing Committee.</div>
+          <div class="pill-tooltip" data-i18n="s4tip">Organized fundraising and awareness activities for International Children's Rights Day; coordinated donation drives and volunteer recruitment.</div>
         </div>
 
         <div class="stair-item" style="margin-left: 0%;">
           <div class="stair-pill">
             <div class="pill-left">
-              <span class="pill-title">Youth Mayor's Council</span>
-              <span class="pill-org">Mayor's Office · Neuilly-sur-Seine</span>
+              <span class="pill-title" data-i18n="s5t">Volunteer & Private Tutor</span>
+              <span class="pill-org" data-i18n="s5o">Middle school students</span>
             </div>
-            <span class="pill-date">20–22</span>
+            <span class="pill-date" data-i18n="s5d">2023 to 2025</span>
           </div>
-          <div class="pill-tooltip">Two-year engagement in local youth civic governance at the Neuilly-sur-Seine Mayor's office.</div>
+          <div class="pill-tooltip" data-i18n="s5tip">Weekly homework help and academic support for middle school students through a volunteer program, plus private tutoring.</div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section id="projects">
+  <!-- Skills & Languages -->
+  <section id="skills">
     <div class="container">
-      <h2 class="section-heading fade-in">Initiatives &<br>ventures.</h2>
-      <div class="projects-grid">
+      <h2 class="section-heading sm fade-in" data-i18n="skillH" data-i18n-html>Skills &<br>languages.</h2>
+      <div class="additional-grid">
 
-        <div class="project-card fade-in" style="border-color: var(--accent-border);">
-          <img src="Plyrelogo.png" alt="Plyre" style="height: 1.8rem; width: auto; object-fit: contain; margin-bottom: 0.6rem; display: block; align-self: flex-start;" />
-          <div class="project-title">Plyre — Founder & CEO</div>
-          <div class="project-date">2026 · Montreal · <a href="https://getplyre.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration:none;">getplyre.com</a></div>
-          <p class="project-desc" style="margin-bottom: 1rem;">The sports network for people who'd rather play than scroll. Free for users, B2B SaaS through gym partners. Partner-matching, community games, and private gym communities — tackling Gen Z loneliness across 248,000+ Montréal students.</p>
+        <div class="add-card fade-in">
+          <div class="add-label" data-i18n="langLbl">🌐 Languages</div>
           <div class="chips">
-            <span class="chip">Hyper-local</span>
-            <span class="chip">B2B2C App</span>
-            <span class="chip">Community Play</span>
-            <span class="chip">AI Deep Matching</span>
+            <span class="chip" data-i18n="lang1">French (native)</span>
+            <span class="chip" data-i18n="lang2">English (fluent)</span>
+            <span class="chip" data-i18n="lang3">Spanish (intermediate)</span>
+            <span class="chip" data-i18n="lang4">German (intermediate)</span>
           </div>
         </div>
 
-        <div class="project-card fade-in designer-card">
-          <span class="project-emoji">🎨</span>
-          <div class="project-title">Available for Design Work</div>
-          <p class="project-desc" style="margin: 0.3rem 0 1rem;">I design and build for brands that want to stand out — websites, identities, and marketing collateral.</p>
-          <div style="display: flex; flex-direction: column; gap: 0.6rem; flex: 1;">
-            <div class="design-service">
-              <span class="design-service-icon">🌐</span>
-              <div>
-                <div class="design-service-title">Websites</div>
-                <div class="design-service-desc">Custom sites that look great and perform better.</div>
-              </div>
-            </div>
-            <div class="design-service">
-              <span class="design-service-icon">✏️</span>
-              <div>
-                <div class="design-service-title">Branding & Logos</div>
-                <div class="design-service-desc">Logos, color palettes, typography, and brand guides.</div>
-              </div>
-            </div>
-            <div class="design-service">
-              <span class="design-service-icon">📣</span>
-              <div>
-                <div class="design-service-title">Marketing Material</div>
-                <div class="design-service-desc">Pitch decks, social graphics, and print collateral.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card fade-in">
-          <span class="project-emoji">🎭</span>
-          <div class="project-title">Event planning : Talent Show</div>
-          <div class="project-date">Sep – Dec 2024</div>
-          <p class="project-desc">Chief planner and presenter of a talent show for over 1,000 attendees. Managed logistics, rehearsals, and live presentation over 3 months.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Education + Skills -->
-  <section id="education">
-    <div class="container">
-      <div class="edu-skills-grid">
-
-        <div style="display:flex; flex-direction:column;">
-          <h2 class="section-heading sm fade-in">Academic<br>background.</h2>
-          <div class="edu-grid" style="flex:1; display:flex; flex-direction:column;">
-
-            <div class="edu-card fade-in" style="flex:1;">
-              <div class="edu-emoji">🎓</div>
-              <div>
-                <div class="edu-degree">Bachelor of Arts: Economics</div>
-                <div class="edu-school">McGill University</div>
-                <div class="edu-date">Sep 2025 – May 2028</div>
-                <div class="edu-date" style="margin-top:0.25rem;">Minor in Computer Science</div>
-              </div>
-            </div>
-
-            <div class="edu-card fade-in" style="flex:1;">
-              <div class="edu-emoji">📜</div>
-              <div>
-                <div class="edu-degree">French Baccalauréat — with Mention</div>
-                <div class="edu-school">Institution Saint Dominique, Neuilly-sur-Seine</div>
-                <div class="edu-date">Sep 2018 – Jun 2025</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <div>
-          <h2 class="section-heading sm fade-in">Skills &<br>achievements.</h2>
-          <div class="additional-grid" style="grid-template-columns: 1fr 1fr;">
-
-            <div class="add-card fade-in">
-              <div class="add-label">🌐 Languages</div>
-              <div class="chips">
-                <span class="chip">French (native)</span>
-                <span class="chip">English</span>
-                <span class="chip">German</span>
-                <span class="chip">Spanish</span>
-              </div>
-            </div>
-
-            <div class="add-card fade-in">
-              <div class="add-label">📋 Certifications</div>
-              <ul class="ach-list">
-                <li>BIA & FWA Aviation Diplomas</li>
-                <li>Boating License</li>
-                <li>Driver's License</li>
-                <li>BAFA Diploma (in progress)</li>
-              </ul>
-            </div>
-
-            <div class="add-card fade-in">
-              <div class="add-label">🚣 Competitive Rowing — 7 Years</div>
-              <ul class="ach-list">
-                <li>Student-athlete — McGill University Rowing team (2025~)</li>
-                <li>Bronze — 2023 U17 French National Championship</li>
-                <li>2× Regional Gold medalist (2022 & 2023)</li>
-              </ul>
-            </div>
-
-            <div class="add-card fade-in">
-              <div class="add-label">🏆 Achievements</div>
-              <ul class="ach-list">
-                <li>Finalist — High school eloquence contest (May 2024)</li>
-              </ul>
-            </div>
-
+        <div class="add-card fade-in">
+          <div class="add-label" data-i18n="skillLbl">⚡ Skills</div>
+          <div class="chips">
+            <span class="chip" data-i18n="sk1">Business development</span>
+            <span class="chip" data-i18n="sk2">Fundraising & financial modeling</span>
+            <span class="chip" data-i18n="sk3">Product & brand design</span>
+            <span class="chip" data-i18n="sk4">Web development</span>
           </div>
         </div>
 
@@ -796,12 +769,12 @@
   <!-- Contact -->
   <section id="contact">
     <div class="container">
-      <p class="section-eyebrow fade-in" style="text-align:center;">Contact</p>
+      <p class="section-eyebrow fade-in" style="text-align:center;" data-i18n="ctEyebrow">Contact</p>
       <div class="contact-row fade-in" style="margin-top:1rem;">
         <a href="mailto:charlotte@plyreapp.com" class="contact-card">
           <div class="contact-icon">✉️</div>
           <div>
-            <div class="contact-label">Email</div>
+            <div class="contact-label" data-i18n="ctEmail">Email</div>
             <div class="contact-value">charlotte@plyreapp.com</div>
           </div>
         </a>
@@ -815,15 +788,15 @@
         <a href="https://calendar.app.google/cypHv2TmCGSqcMkZ8" target="_blank" rel="noopener noreferrer" class="contact-card" style="border-color: var(--accent-border); background: var(--accent-soft);">
           <div class="contact-icon">📅</div>
           <div>
-            <div class="contact-label">Schedule a call</div>
-            <div class="contact-value">Let's chat!</div>
+            <div class="contact-label" data-i18n="ctCall">Schedule a call</div>
+            <div class="contact-value" data-i18n="ctCallV">Let's chat!</div>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <footer>Charlotte Baudin · Montreal, QC · 2026</footer>
+  <footer data-i18n="footer">Charlotte Baudin · Montreal, QC · 2026</footer>
 
   <script>
     // ── Theme toggle ──
@@ -898,181 +871,77 @@
     }, { threshold: 0.4 });
     sections.forEach(s => observer.observe(s));
 
+    // ── Tap to open tooltips (touch devices) ──
+    document.querySelectorAll('.stair-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        var wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.stair-item.open').forEach(function(x) { x.classList.remove('open'); });
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
     // ── Language toggle ──
     (function() {
-      var EN = {
-        navHome: "Home", navAbout: "About", navExp: "Experience", navProj: "Projects", navEdu: "Education", navContact: "Contact",
-        heroIntro: "HI. I'm",
-        heroMeta: "Economics & Computer Science \u00B7 McGill University \u00B7 Montreal",
-        aboutH: "Driven by results,<br>built on experience.",
-        aboutBody: "Very active, energetic, social, and enthusiastic person. Results-driven leader with a demonstrated ability to build and lead teams in successfully developing projects from concept to completion. Currently <strong>Founder & CEO of PLYRE</strong> \u2014 a sports network turning campuses, gyms, and neighborhoods into active communities.",
-        expH: "Work &<br>leadership.",
-        projH: "Initiatives &<br>ventures.",
-        eduH: "Academic<br>background.",
-        skillH: "Skills &<br>achievements.",
-        p0t: "Founder & CEO \u2014 Plyre", p0o: "\u201CPlay together\u201D \u00B7 Montreal", p0tip: "Building Plyre \u2014 an app that matches users with sports coaches and players based on skill level and location. Targeting 200,000+ students in Montreal, addressing Gen Z sports affordability and loneliness.",
-        p1t: "Generalist Expert \u2014 Mercor", p1o: "AI training & evaluation \u00B7 Remote", p1tip: "Generalist Expert at Mercor, working with leading AI labs to evaluate, stress-test and improve frontier AI models \u2014 writing, reviewing and rating model outputs across economics, business and general-knowledge tasks.",
-        p2t: "Web Design \u2014 Freelance", p2o: "Websites, branding & marketing collateral", p2tip: "Design and build for brands that want to stand out \u2014 custom websites, visual identities, logos, and marketing collateral.",
-        p3t: "Tutor", p3o: "Volunteer & private, 2\u20133h/week", p3tip: "Volunteer tutoring for underprivileged middle schoolers and private tutoring, 2\u20133 hours per week.",
-        p4t: "UNICEF Youth Ambassador", p4o: "Fundraising & awareness campaigns", p4tip: "Organized fundraising and awareness activities for International Children's Rights Day; coordinated donation drives and volunteer recruitment.",
-        p5t: "National Olympic & Sports Committee", p5o: "Internship \u00B7 Paris, France", p5tip: "One-week immersion internship at the National Olympic and Sports Committee headquarters in Paris.",
-        p6t: "CNF Rowing Club \u2014 Youth Committee Rep", p6o: "Neuilly-sur-Seine \u00B7 Coaching & safety", p6tip: "Organized team-building activities, ensured on-water safety, and coached beginners. Youth representative in the Directing Committee.",
-        p7t: "Youth Mayor's Council", p7o: "Mayor's Office \u00B7 Neuilly-sur-Seine", p7tip: "Two-year engagement in local youth civic governance at the Neuilly-sur-Seine Mayor's office.",
-        sparkT: "Plyre \u2014 Founder & CEO", sparkDate: "2026 \u00B7 Montreal \u00B7 <a href=\"https://getplyre.com/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:none;\">getplyre.com</a>", sparkDesc: "The sports network for people who'd rather play than scroll. Free for users, B2B SaaS through gym partners. Partner-matching, community games, and private gym communities — tackling Gen Z loneliness across 248,000+ Montréal students.", sparkC: ["Hyper-local","B2B2C App","Community Play","AI Deep Matching"],
-        desT: "Available for Design Work", desDesc: "I design and build for brands that want to stand out \u2014 websites, identities, and marketing collateral.",
-        ds0t: "Websites", ds0d: "Custom sites that look great and perform better.",
-        ds1t: "Branding & Logos", ds1d: "Logos, color palettes, typography, and brand guides.",
-        ds2t: "Marketing Material", ds2d: "Pitch decks, social graphics, and print collateral.",
-        talT: "Event planning : Talent Show", talDate: "Sep \u2013 Dec 2024", talDesc: "Chief planner and presenter of a talent show for over 1,000 attendees. Managed logistics, rehearsals, and live presentation over 3 months.",
-        deg1: "Bachelor of Arts: Economics", sch1: "McGill University", min1: "Minor in Computer Science",
-        deg2: "French Baccalaur\u00E9at \u2014 with Mention", sch2: "Institution Saint Dominique, Neuilly-sur-Seine",
-        langLbl: "\uD83C\uDF10 Languages", langC: ["French (native)","English","German","Spanish"],
-        certLbl: "\uD83D\uDCCB Certifications", certI: ["BIA & FWA Aviation Diplomas","Boating License","Driver's License","BAFA Diploma (in progress)"],
-        rowLbl: "\uD83D\uDEA3 Competitive Rowing \u2014 7 Years", rowI: ["Student-athlete \u2014 McGill University Rowing team (2025~)","Bronze \u2014 2023 U17 French National Championship","2\u00D7 Regional Gold medalist (2022 & 2023)"],
-        achLbl: "\uD83C\uDFC6 Achievements", achI: ["Finalist \u2014 High school eloquence contest (May 2024)"],
-        ctEyebrow: "Contact", ctEmail: "Email", ctLI: "LinkedIn", ctCall: "Schedule a call", ctCallV: "Let's chat!",
-        footer: "Charlotte Baudin \u00B7 Montreal, QC \u00B7 2026"
-      };
+      var EN = {};
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        EN[el.getAttribute('data-i18n')] = el.hasAttribute('data-i18n-html') ? el.innerHTML : el.textContent;
+      });
+
       var FR = {
-        navHome: "Accueil", navAbout: "\u00C0 propos", navExp: "Exp\u00E9rience", navProj: "Projets", navEdu: "Formation", navContact: "Contact",
-        heroIntro: "Enchant\u00E9e,",
-        heroMeta: "\u00C9conomie & Informatique \u00B7 Universit\u00E9 McGill \u00B7 Montr\u00E9al",
-        aboutH: "Assoiff\u00E9e<br>d'exp\u00E9rience.",
-        aboutBody: "Active, \u00E9nergique, sociable et enthousiaste. Leader ax\u00E9e sur les r\u00E9sultats, avec une capacit\u00E9 d\u00E9montr\u00E9e \u00E0 construire et diriger des \u00E9quipes pour mener des projets de bout en bout. Actuellement <strong>Fondatrice & CEO de Plyre</strong> \u2014 une application de mise en relation sportive qui rend le sport plus accessible et communautaire.",
-        expH: "Exp\u00E9rience &<br>leadership.",
-        projH: "Initiatives &<br>projets.",
-        eduH: "Parcours<br>acad\u00E9mique.",
-        skillH: "Comp\u00E9tences &<br>r\u00E9alisations.",
-        p0t: "Fondatrice & CEO \u2014 Plyre", p0o: "\u201CPlay together\u201D \u00B7 Montr\u00E9al", p0tip: "Cr\u00E9ation de Plyre \u2014 une application qui met en relation des utilisateurs avec des coachs et joueurs selon le niveau et la localisation. Cible 200 000+ \u00E9tudiants \u00E0 Montr\u00E9al.",
-        p1t: "Experte g\u00E9n\u00E9raliste \u2014 Mercor", p1o: "Entra\u00EEnement & \u00E9valuation d'IA \u00B7 \u00C0 distance", p1tip: "Experte g\u00E9n\u00E9raliste chez Mercor, en collaboration avec des laboratoires d'IA de premier plan pour \u00E9valuer et am\u00E9liorer des mod\u00E8les de pointe \u2014 r\u00E9daction, relecture et notation de r\u00E9ponses en \u00E9conomie, gestion et culture g\u00E9n\u00E9rale.",
-        p2t: "Web Design \u2014 Freelance", p2o: "Sites web, branding & supports marketing", p2tip: "Conception et d\u00E9veloppement pour des marques qui veulent se d\u00E9marquer \u2014 sites web sur mesure, identit\u00E9s visuelles, logos et supports marketing.",
-        p3t: "Tutrice", p3o: "B\u00E9n\u00E9volat & priv\u00E9, 2\u20133h/semaine", p3tip: "Soutien scolaire b\u00E9n\u00E9vole pour des coll\u00E9giens d\u00E9favoris\u00E9s et cours particuliers, 2\u20133 heures par semaine.",
-        p4t: "Ambassadrice jeunes UNICEF", p4o: "Collectes de fonds & campagnes", p4tip: "Organisation d'activit\u00E9s de sensibilisation pour la Journ\u00E9e internationale des droits de l'enfant ; coordination de collectes et recrutement de b\u00E9n\u00E9voles.",
-        p5t: "Comit\u00E9 national olympique et sportif", p5o: "Stage \u00B7 Paris, France", p5tip: "Stage d'immersion d'une semaine au si\u00E8ge du Comit\u00E9 national olympique et sportif fran\u00E7ais \u00E0 Paris.",
-        p6t: "CNF Aviron \u2014 Rep. comit\u00E9 jeunes", p6o: "Neuilly-sur-Seine \u00B7 Encadrement & s\u00E9curit\u00E9", p6tip: "Organisation d'activit\u00E9s, s\u00E9curit\u00E9 sur l'eau, encadrement des d\u00E9butants. Repr\u00E9sentante jeunes au comit\u00E9 directeur.",
-        p7t: "Conseil municipal des jeunes", p7o: "Mairie de Neuilly-sur-Seine", p7tip: "Deux ans d'engagement dans la gouvernance civique jeunesse \u00E0 la mairie de Neuilly-sur-Seine.",
-        sparkT: "Plyre \u2014 Fondatrice & CEO", sparkDate: "2026 \u00B7 Montr\u00E9al \u00B7 <a href=\"https://getplyre.com/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);text-decoration:none;\">getplyre.com</a> \u00B7 <a href=\"mailto:charlotte@plyreapp.com\" style=\"color:var(--accent);text-decoration:none;\">charlotte@plyreapp.com</a>", sparkDesc: "The sports network for people who'd rather play than scroll. Free for users, B2B SaaS through gym partners. Partner-matching, community games, and private gym communities — tackling Gen Z loneliness across 248,000+ Montréal students.", sparkC: ["Hyper-local","App B2B2C","Jeu communautaire","IA Deep Matching"],
-        desT: "Disponible pour du design", desDesc: "Je con\u00E7ois et d\u00E9veloppe pour les marques qui veulent se d\u00E9marquer \u2014 sites web, identit\u00E9s visuelles et supports marketing.",
-        ds0t: "Sites web", ds0d: "Sites sur mesure, beaux et performants.",
-        ds1t: "Branding & Logos", ds1d: "Logos, palettes, typographies et chartes graphiques.",
-        ds2t: "Supports marketing", ds2d: "Pitch decks, visuels r\u00E9seaux sociaux et supports print.",
-        talT: "Organisation d'\u00E9v\u00E9nement : Talent Show", talDate: "Sep \u2013 D\u00E9c 2024", talDesc: "Organisatrice en chef et pr\u00E9sentatrice d'un talent show pour plus de 1 000 personnes. Gestion de la logistique, des r\u00E9p\u00E9titions et de la pr\u00E9sentation live sur 3 mois.",
-        deg1: "Licence en \u00C9conomie", sch1: "Universit\u00E9 McGill", min1: "Mineure en Informatique",
-        deg2: "Baccalaur\u00E9at fran\u00E7ais \u2014 Mention", sch2: "Institution Saint Dominique, Neuilly-sur-Seine",
-        langLbl: "\uD83C\uDF10 Langues", langC: ["Fran\u00E7ais (natif)","Anglais","Allemand","Espagnol"],
-        certLbl: "\uD83D\uDCCB Certifications", certI: ["Dipl\u00F4mes Aviation BIA & FWA","Permis bateau","Permis de conduire","Dipl\u00F4me BAFA (en cours)"],
-        rowLbl: "\uD83D\uDEA3 Aviron de comp\u00E9tition \u2014 7 ans", rowI: ["\u00C9tudiante-athl\u00E8te \u2014 \u00E9quipe d'aviron de l'Universit\u00E9 McGill (2025~)","Bronze \u2014 Championnat de France U17 2023","2\u00D7 M\u00E9daille d'or r\u00E9gionale (2022 & 2023)"],
-        achLbl: "\uD83C\uDFC6 R\u00E9alisations", achI: ["Finaliste \u2014 Concours d'\u00E9loquence lyc\u00E9en (mai 2024)"],
-        ctEyebrow: "Contact", ctEmail: "E-mail", ctLI: "LinkedIn", ctCall: "Prendre rendez-vous", ctCallV: "Parlons-en !",
-        footer: "Charlotte Baudin \u00B7 Montr\u00E9al, QC \u00B7 2026"
+        navHome: "Accueil", navExp: "Expérience", navEdu: "Formation", navSport: "Sport & Leadership", navContact: "Contact",
+        heroMeta: "Fondatrice & CEO de PLYRE · Économie, Université McGill · Rameuse universitaire",
+        heroTag: "Je construis le réseau sportif des campus et des salles de sport.",
+        btnCV: "Télécharger mon CV", btnEmail: "E-mail",
+        hl1t: "Fondatrice & CEO, PLYRE",
+        hl1l: "Prix de 5 000 $ remporté au BizWorld Innovation Sprint & YES! Global Demo Day, Silicon Valley, mai 2026",
+        hl2t: "Experte généraliste, Mercor", hl2l: "Évaluation de modèles d'IA de pointe, depuis sept. 2026",
+        hl3t: "Aviron universitaire McGill", hl3l: "Étudiante-athlète, depuis 2026",
+        aboutBody: "Née en France, installée à Montréal. Après dix ans d'aviron de compétition, j'ai lancé PLYRE pour aider les étudiants à trouver facilement des partenaires de sport. J'étudie l'économie à McGill et je travaille en français et en anglais.",
+        expH: "Expérience.",
+        e1t: "Fondatrice & CEO, PLYRE", e1o: "Montréal", e1d: "depuis 2025",
+        e1b1: "Fondée sous le nom de Spark en 2025 ; pivot vers un modèle B2B2C et rebranding en PLYRE en 2026.",
+        e1b2: "Réseau sportif gratuit pour les 18 à 30 ans qui cherchent des parties improvisées et des partenaires de sport ; les salles de sport et les campus paient un abonnement par palier.",
+        e1b4: "Prix de 5 000 $ remporté au BizWorld Innovation Sprint & YES! Global Demo Day (Santa Clara, Californie, mai 2026), en pitchant PLYRE.",
+        e1c1: "Hyperlocal", e1c3: "App", e1c4: "Communauté", e1c5: "IA",
+        e2t: "Experte généraliste, Mercor", e2o: "À distance", e2d: "depuis sept. 2026",
+        e2b1: "Évaluation et amélioration de modèles d'IA de pointe sur des tâches d'économie, de gestion et de culture générale.",
+        e3t: "Développement commercial (à la commission), agences marketing", e3o: "À distance", e3d: "depuis 2026",
+        e3b1: "Prospection et qualification de nouveaux clients pour des agences marketing européennes.",
+        e4t: "Web designer freelance", e4o: "Sites web, branding & marketing", e4d: "2024 à avril 2026",
+        e4b1: "Sites web sur mesure, identités visuelles, logos et supports marketing.",
+        eduH: "Formation.",
+        deg1: "Baccalauréat ès arts, Économie", sch1: "Université McGill", dat1: "sept. 2025 à mai 2028", min1: "Mineure en informatique",
+        deg2: "Baccalauréat français, avec mention", sch2: "Institution Saint Dominique, Neuilly-sur-Seine", dat2: "2018 à 2025",
+        sportH: "Sport &<br>leadership.",
+        s1t: "Aviron universitaire McGill", s1o: "Étudiante-athlète · Montréal", s1d: "depuis 2026",
+        s1tip: "Rameuse de l'équipe universitaire de McGill.",
+        s2t: "Aviron de compétition, CNF Aviron", s2o: "Neuilly-sur-Seine · Bronze, Championnat de France U17 2023 · Rep. comité jeunes", s2d: "2021 à 2025",
+        s2tip: "Bronze au Championnat de France U17 2023. Or régional en 2022 et 2023. Représentante au comité jeunes de 2021 à 2025 : encadrement des débutants, sécurité sur l'eau, comité directeur.",
+        s3t: "Stage, Comité national olympique et sportif français", s3o: "Paris", s3d: "déc. 2023",
+        s3tip: "Stage d'immersion d'une semaine au siège du Comité national olympique et sportif français à Paris.",
+        s4t: "Ambassadrice jeunes UNICEF", s4o: "Collectes de fonds & campagnes de sensibilisation", s4d: "2022 à 2025",
+        s4tip: "Organisation d'activités de collecte de fonds et de sensibilisation pour la Journée internationale des droits de l'enfant ; coordination de collectes et recrutement de bénévoles.",
+        s5t: "Tutrice bénévole & privée", s5o: "Collégiens", s5d: "2023 à 2025",
+        s5tip: "Aide aux devoirs hebdomadaire et soutien scolaire pour des collégiens via un programme bénévole, ainsi que des cours particuliers.",
+        skillH: "Compétences &<br>langues.",
+        langLbl: "🌐 Langues", lang1: "Français (natif)", lang2: "Anglais (courant)", lang3: "Espagnol (intermédiaire)", lang4: "Allemand (intermédiaire)",
+        skillLbl: "⚡ Compétences", sk1: "Développement commercial", sk2: "Levée de fonds & modélisation financière", sk3: "Design produit & marque", sk4: "Développement web",
+        ctEyebrow: "Contact", ctEmail: "E-mail", ctCall: "Prendre rendez-vous", ctCallV: "Parlons-en !",
+        footer: "Charlotte Baudin · Montréal, QC · 2026"
       };
 
       var currentLang = "en";
       var langBtn = document.getElementById("lang-toggle");
       if (!langBtn) return;
 
-      function set(sel, prop, val) {
-        var el = document.querySelector(sel);
-        if (el) el[prop] = val;
-      }
-      function setAll(sel, prop, vals) {
-        document.querySelectorAll(sel).forEach(function(el, i) { if (vals[i] !== undefined) el[prop] = vals[i]; });
-      }
-
       function applyLang(t) {
-        // Nav
-        var navKeys = ["home","about","experience","projects","education","contact"];
-        var navVals = [t.navHome, t.navAbout, t.navExp, t.navProj, t.navEdu, t.navContact];
-        document.querySelectorAll("nav a[data-nav]").forEach(function(a) {
-          var idx = navKeys.indexOf(a.getAttribute("data-nav"));
-          if (idx >= 0) a.textContent = navVals[idx];
+        document.querySelectorAll('[data-i18n]').forEach(function(el) {
+          var key = el.getAttribute('data-i18n');
+          if (t[key] === undefined) return;
+          if (el.hasAttribute('data-i18n-html')) el.innerHTML = t[key]; else el.textContent = t[key];
         });
-        // Hero
-        set("#hero-intro", "textContent", t.heroIntro);
-        set(".hero-meta", "textContent", t.heroMeta);
-        // About
-        set("#about .section-heading", "innerHTML", t.aboutH);
-        set(".about-body", "innerHTML", t.aboutBody);
-        // Section headings
-        set("#experience .section-heading", "innerHTML", t.expH);
-        set("#projects .section-heading", "innerHTML", t.projH);
-        var eduHs = document.querySelectorAll("#education .section-heading.sm");
-        if (eduHs[0]) eduHs[0].innerHTML = t.eduH;
-        if (eduHs[1]) eduHs[1].innerHTML = t.skillH;
-        // Stair pills
-        var pillData = [
-          [t.p0t, t.p0o, t.p0tip], [t.p1t, t.p1o, t.p1tip], [t.p2t, t.p2o, t.p2tip],
-          [t.p3t, t.p3o, t.p3tip], [t.p4t, t.p4o, t.p4tip], [t.p5t, t.p5o, t.p5tip],
-          [t.p6t, t.p6o, t.p6tip], [t.p7t, t.p7o, t.p7tip]
-        ];
-        document.querySelectorAll(".stair-item").forEach(function(item, idx) {
-          if (!pillData[idx]) return;
-          var titleEl = item.querySelector(".pill-title");
-          var orgEl   = item.querySelector(".pill-org");
-          var tipEl   = item.querySelector(".pill-tooltip");
-          if (titleEl) {
-            if (idx === 0) {
-              var img = titleEl.querySelector("img");
-              if (!img) { img = document.createElement("img"); img.src="Plyrelogo.png"; img.alt="Plyre"; img.style.cssText="height:1.3em;width:auto;vertical-align:middle;margin-right:0.4em;mix-blend-mode:multiply;"; }
-              titleEl.innerHTML = "";
-              titleEl.appendChild(img);
-              titleEl.appendChild(document.createTextNode(pillData[idx][0]));
-            } else {
-              titleEl.textContent = pillData[idx][0];
-            }
-          }
-          if (orgEl) orgEl.textContent = pillData[idx][1];
-          if (tipEl) tipEl.textContent = pillData[idx][2];
-        });
-        // Project cards
-        var pc = document.querySelectorAll(".project-card");
-        if (pc[0]) {
-          var pt = pc[0].querySelector(".project-title"); if (pt) pt.textContent = t.sparkT;
-          var pd = pc[0].querySelector(".project-date");
-          if (pd) pd.innerHTML = t.sparkDate;
-          var pde = pc[0].querySelector(".project-desc"); if (pde) pde.textContent = t.sparkDesc;
-          pc[0].querySelectorAll(".chip").forEach(function(c,i){ if (t.sparkC[i]) c.textContent = t.sparkC[i]; });
-        }
-        if (pc[1]) {
-          var dt = pc[1].querySelector(".project-title"); if (dt) dt.textContent = t.desT;
-          var dd = pc[1].querySelector(".project-desc"); if (dd) dd.textContent = t.desDesc;
-          var ds = pc[1].querySelectorAll(".design-service");
-          var dsTitles = [t.ds0t,t.ds1t,t.ds2t], dsDescs = [t.ds0d,t.ds1d,t.ds2d];
-          ds.forEach(function(s,i){ var st=s.querySelector(".design-service-title"); var sd=s.querySelector(".design-service-desc"); if(st) st.textContent=dsTitles[i]; if(sd) sd.textContent=dsDescs[i]; });
-        }
-        if (pc[2]) {
-          var tt = pc[2].querySelector(".project-title"); if (tt) tt.textContent = t.talT;
-          var td = pc[2].querySelector(".project-date"); if (td) td.textContent = t.talDate;
-          var tde = pc[2].querySelector(".project-desc"); if (tde) tde.textContent = t.talDesc;
-        }
-        // Edu cards
-        var ec = document.querySelectorAll(".edu-card");
-        if (ec[0]) {
-          var d1 = ec[0].querySelector(".edu-degree"); if (d1) d1.textContent = t.deg1;
-          var s1 = ec[0].querySelector(".edu-school"); if (s1) s1.textContent = t.sch1;
-          var dates = ec[0].querySelectorAll(".edu-date"); if (dates[1]) dates[1].textContent = t.min1;
-        }
-        if (ec[1]) {
-          var d2 = ec[1].querySelector(".edu-degree"); if (d2) d2.textContent = t.deg2;
-          var s2 = ec[1].querySelector(".edu-school"); if (s2) s2.textContent = t.sch2;
-        }
-        // Add-cards (skills)
-        var ac = document.querySelectorAll(".add-card");
-        if (ac[0]) { var al0=ac[0].querySelector(".add-label"); if(al0) al0.textContent=t.langLbl; ac[0].querySelectorAll(".chip").forEach(function(c,i){ if(t.langC[i]) c.textContent=t.langC[i]; }); }
-        if (ac[1]) { var al1=ac[1].querySelector(".add-label"); if(al1) al1.textContent=t.certLbl; ac[1].querySelectorAll(".ach-list li").forEach(function(li,i){ if(t.certI[i]) li.textContent=t.certI[i]; }); }
-        if (ac[2]) { var al2=ac[2].querySelector(".add-label"); if(al2) al2.textContent=t.rowLbl; ac[2].querySelectorAll(".ach-list li").forEach(function(li,i){ if(t.rowI[i]) li.textContent=t.rowI[i]; }); }
-        if (ac[3]) { var al3=ac[3].querySelector(".add-label"); if(al3) al3.textContent=t.achLbl; ac[3].querySelectorAll(".ach-list li").forEach(function(li,i){ if(t.achI[i]) li.textContent=t.achI[i]; }); }
-        // Contact
-        var ce = document.querySelector("#contact .section-eyebrow"); if (ce) ce.textContent = t.ctEyebrow;
-        var cc = document.querySelectorAll(".contact-card");
-        if (cc[0]) { var cl0=cc[0].querySelector(".contact-label"); if(cl0) cl0.textContent=t.ctEmail; }
-        if (cc[1]) { var cl1=cc[1].querySelector(".contact-label"); if(cl1) cl1.textContent=t.ctLI; }
-        if (cc[2]) { var cl2=cc[2].querySelector(".contact-label"); if(cl2) cl2.textContent=t.ctCall; var cv=cc[2].querySelector(".contact-value"); if(cv) cv.textContent=t.ctCallV; }
-        // Footer
-        var footer = document.querySelector("footer"); if (footer) footer.textContent = t.footer;
-        // Button label + html lang attr (drives CSS font-size overrides)
         langBtn.textContent = currentLang === "en" ? "FR" : "EN";
-        document.documentElement.lang = currentLang === "en" ? "en" : "fr";
+        document.documentElement.lang = currentLang;
       }
 
       langBtn.addEventListener("click", function() {
